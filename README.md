@@ -31,6 +31,11 @@ types are:
 - `risk`: unresolved limitation or privacy concern.
 - `verdict`: final `ship`, `incubate`, or `blocked` classification.
 
+Run inputs that are not arrays or objects with an `events` array are rejected
+with `Run input must be an array or an object with an events array.` This
+includes `null`, primitive values, and objects with missing or non-array
+events properties.
+
 Every `verdict` event must include one of those three classifications. Missing
 or unsupported classifications stop normalization and the CLI reports the
 zero-based event index so the invalid event can be corrected.

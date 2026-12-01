@@ -36,7 +36,11 @@ test("warns when a claim has missing evidence", () => {
 
 for (const [label, input] of [
   ["null", null],
-  ["an object without events", {}]
+  ["a string", "events"],
+  ["a number", 42],
+  ["a boolean", false],
+  ["an object without events", {}],
+  ["an object with non-array events", { events: "not-an-array" }]
 ]) {
   test(`rejects ${label} as a run input`, () => {
     assert.throws(
@@ -45,6 +49,14 @@ for (const [label, input] of [
     );
   });
 }
+
+test("retains valid array and events-object run forms", () => {
+  const arrayPacket = normalizeRun([]);
+  const objectPacket = normalizeRun({ runId: "object-run", events: [] });
+
+  assert.equal(arrayPacket.runId, "unknown-run");
+  assert.equal(objectPacket.runId, "object-run");
+});
 
 for (const [label, input] of [
   ["null", null],
