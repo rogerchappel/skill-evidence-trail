@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { link, mkdir, mkdtemp, readFile, stat, symlink, writeFile } from "node:fs/promises";
+import { link, mkdir, mkdtemp, readFile, readdir, stat, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -369,6 +369,30 @@ async function isCaseInsensitive() {
     return false;
   }
 }
+
+test("CLI rejects a directory as --out without writing inside it or changing inputs", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "skill-evidence-trail-directory-out-test-"));
+  const run = join(directory, "run.json");
+  const artifacts = join(directory, "artifacts.json");
+  const outputDirectory = join(directory, "output");
+  const runSource = '{"events":[]}\n';
+  const artifactSource = '{"artifacts":[]}\n';
+  await writeFile(run, runSource);
+  await writeFile(artifacts, artifactSource);
+  await mkdir(outputDirectory);
+
+  const result = spawnSync(
+    process.execPath,
+    [cliPath, run, "--artifacts", artifacts, "--out", outputDirectory],
+    { encoding: "utf8" }
+  );
+
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /EISDIR|illegal operation on a directory/i);
+  assert.deepEqual(await readdir(outputDirectory), []);
+  assert.equal(await readFile(run, "utf8"), runSource);
+  assert.equal(await readFile(artifacts, "utf8"), artifactSource);
+});
 
 test("CLI writes a distinct output without changing either input", async () => {
   const directory = await mkdtemp(join(tmpdir(), "skill-evidence-trail-distinct-out-test-"));
