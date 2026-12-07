@@ -2,6 +2,14 @@
   "name": "skill-evidence-trail",
   "version": "0.1.0",
   "description": "Local-first evidence packets for agent skill runs.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rogerchappel/skill-evidence-trail.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rogerchappel/skill-evidence-trail/issues"
+  },
+  "homepage": "https://github.com/rogerchappel/skill-evidence-trail#readme",
   "type": "module",
   "bin": {
     "skill-evidence-trail": "./src/cli.js"
