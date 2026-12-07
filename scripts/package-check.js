@@ -14,6 +14,16 @@ try {
   execFileSync("npm", ["init", "--yes"], { cwd: consumer, stdio: "ignore" });
   execFileSync("npm", ["install", "--ignore-scripts", archive], { cwd: consumer, stdio: "inherit" });
   const packageJson = JSON.parse(await readFile(join(consumer, "node_modules/skill-evidence-trail/package.json"), "utf8"));
+  const projectUrl = "https://github.com/rogerchappel/skill-evidence-trail";
+  if (packageJson.repository?.type !== "git" || packageJson.repository.url !== `${projectUrl}.git`) {
+    throw new Error("packed package is missing the canonical Git repository URL");
+  }
+  if (packageJson.bugs?.url !== `${projectUrl}/issues`) {
+    throw new Error("packed package is missing the canonical issue tracker URL");
+  }
+  if (packageJson.homepage !== `${projectUrl}#readme`) {
+    throw new Error("packed package is missing the canonical homepage URL");
+  }
   const entry = join(consumer, "consumer.mjs");
   await writeFile(entry, [
     'import assert from "node:assert/strict";',
