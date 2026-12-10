@@ -22,6 +22,15 @@ test("renders user-controlled Markdown links as inert escaped text", () => {
   assert.doesNotMatch(markdown, /\]\(https:\/\/example\.test\)/);
 });
 
+test("array-form runs use unknown-run because JSON arrays cannot carry named IDs", () => {
+  assert.equal(normalizeRun([]).runId, "unknown-run");
+  assert.equal(normalizeRun([{ type: "verdict", classification: "ship" }]).runId, "unknown-run");
+});
+
+test("object-form runs retain their runId", () => {
+  assert.equal(normalizeRun({ runId: "named", events: [] }).runId, "named");
+});
+
 test("warns when a claim has missing evidence", () => {
   const packet = normalizeRun({
     events: [

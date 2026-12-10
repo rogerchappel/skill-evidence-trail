@@ -21,8 +21,11 @@ unpacked artifact.
 
 ## Input
 
-Run events may be an array or an object with an `events` array. Supported event
-types are:
+Run events may be an array or an object with an `events` array. For an
+array-form run, the identifier is always `unknown-run`: JSON arrays cannot
+encode a named `runId` property. Use the object form `{ "runId": "...",
+"events": [...] }` to provide an identifier. Missing or empty identifiers use
+the same deterministic fallback. Supported event types are:
 
 - `input`: user request or source artifact.
 - `claim`: something the agent says is true.
