@@ -29,7 +29,7 @@ the same deterministic fallback. Supported event types are:
 
 - `input`: user request or source artifact.
 - `claim`: something the agent says is true.
-- `command`: verification command with `status`, `exitCode`, and optional output.
+- `command`: verification command with `status`, `exitCode`, and optional output. These fields are assertions supplied in the input; the tool does not run the command or independently verify its result.
 - `artifact`: generated file or URL evidence.
 - `risk`: unresolved limitation or privacy concern.
 - `verdict`: final `ship`, `incubate`, or `blocked` classification.

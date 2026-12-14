@@ -8,5 +8,5 @@
 4. Write the report with `--out` only after reviewing the destination.
 5. Include command results in release-candidate PR bodies.
 
-The tool never executes commands from the event log.
+The tool never executes commands from the event log. Command `status`, `exitCode`, and output values are caller-provided assertions: the tool neither runs those commands nor independently verifies the reported results. Run verification yourself and include the observed results accurately.
 
